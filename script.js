@@ -929,6 +929,32 @@ if (musicAudio) {
     window.addEventListener('pagehide', saveMusicState);
 }
 
+// 读取 music-library/manifest.json，把本地素材库的曲目追加到歌单末尾。
+// 与 heo-music/player.js 使用同一份清单，追加顺序也一致，
+// 因此首页与音乐页的曲目索引一一对应，联动播放不会错位。
+function loadMusicLibraryTracks() {
+    if (!window.fetch) return;
+    fetch('music-library/manifest.json', { cache: 'no-cache' })
+        .then(response => (response.ok ? response.json() : null))
+        .then(data => {
+            if (!data || !Array.isArray(data.tracks) || data.tracks.length === 0) return;
+            data.tracks.forEach(track => {
+                if (!track || !track.url) return;
+                const exists = musicTracks.some(item => item.src === track.url);
+                if (exists) return;
+                musicTracks.push({
+                    title: track.name || '未命名曲目',
+                    artist: track.artist || '本地音乐',
+                    src: track.url,
+                    cover: track.cover || 'heo-music/img/icon.webp',
+                    lrc: track.lrc || ''
+                });
+            });
+        })
+        .catch(() => { /* 清单缺失或读取失败时静默降级 */ });
+}
+loadMusicLibraryTracks();
+
 // --- 5. Footer Pixel Drift ---
 function initFooterPixelDrift() {
     const root = document.querySelector('.footer-pixel-drift');
