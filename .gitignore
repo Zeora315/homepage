@@ -27,3 +27,12 @@ __pycache__/
 *.log
 *.tmp
 *.bak
+
+# 音乐素材库：音频与生成的歌词/封面/清单不入库，由 tools/ 脚本本地生成
+music-library/audio/*
+!music-library/audio/README.md
+music-library/lyrics/*
+!music-library/lyrics/README.md
+music-library/covers/*
+!music-library/covers/README.md
+music-library/manifest.json

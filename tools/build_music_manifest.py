@@ -57,9 +57,14 @@ def main():
             audio_name = audio[stem][0]
             lyric_name = lyrics.get(stem, [None])[0] if stem in lyrics else None
             cover_name = covers.get(stem, [None])[0] if stem in covers else None
+            # 文件名按 "曲名 - 歌手" 约定时拆分显示；否则整体作为曲名
+            if " - " in stem:
+                title, artist = stem.split(" - ", 1)
+            else:
+                title, artist = stem, "本地音乐"
             track = {
-                "name": stem,
-                "artist": "本地音乐",
+                "name": title.strip(),
+                "artist": artist.strip(),
                 "url": f"music-library/audio/{audio_name}",
             }
             if cover_name:
