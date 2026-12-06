@@ -18,7 +18,8 @@ homepage/
 ├── index.html          # 主页面
 ├── websites.html       # 网站入口页
 ├── gallery.html        # 相册页
-├── music.html          # 音乐播放器页
+├── music.html          # 本地音乐页（站点内置播放器）
+├── heo-music/          # 站点内置播放器资源与歌单配置
 ├── style.css           # 样式文件
 ├── script.js           # 脚本文件
 ├── img/                # 图片资源
@@ -32,11 +33,18 @@ homepage/
 
 ```bash
 # 使用 Python 启动本地服务器
-python -m http.server 8000
+python3 -m http.server 7891
 
 # 然后在浏览器中访问
-http://localhost:8000
+http://localhost:7891/
+
+# 站点内置本地音乐页
+http://localhost:7891/music.html
 ```
+
+音乐页已完全本地化：不使用云端部署、PHP 或 Meting API，播放器代码、样式和配置都在本站。
+`heo-music/config.js` 与首页播放器使用同一份 17 首曲目，两个页面通过 sessionStorage 接力播放进度。
+编辑 `localMusic` 数组即可替换曲目；如需本地音频，把文件放在站点内并在配置中写入对应路径即可。
 
 ## 自定义配置
 

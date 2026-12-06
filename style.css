@@ -1711,6 +1711,7 @@ body.download-modal-open { overflow: hidden; }
 .service-icon-news { background: linear-gradient(135deg, #5b8cff, #12358f); }
 .service-icon-status { background: linear-gradient(135deg, #8b5cf6, #475569); }
 .service-icon-bbs { background: linear-gradient(135deg, #22c55e, #0f766e); }
+.service-icon-music { background: linear-gradient(135deg, #f0a44b, #b45309); }
 
 .service-content {
     min-width: 0;
@@ -3427,6 +3428,21 @@ body.nav-sheet-open .navbar {
     text-align: left;
 }
 
+/* 首页音乐区右侧的播放页入口 */
+.music-open-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    align-self: center;
+    color: #0071e3;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.music-open-link:hover { text-decoration: underline; }
+[data-theme="dark"] .music-open-link { color: #6cb6ff; }
+
 .social-heading-description {
     margin: 10px 0 0;
     color: var(--text-secondary);
@@ -3550,6 +3566,7 @@ body.nav-sheet-open .navbar {
 
 @media (max-width: 520px) {
     .recommendations-heading { display: block; }
+    .music-open-link { margin-top: 12px; }
     .recommendations-controls { margin-top: 18px; }
     .recommendations-track { grid-auto-columns: 100%; }
 }

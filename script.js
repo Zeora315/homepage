@@ -701,6 +701,35 @@ const musicTracks = [
     }
 ];
 
+// 首页播放器与独立播放页共享播放进度（同一标签页内接力）
+const MUSIC_STATE_KEY = 'zeora-music-state';
+let musicRestorePending = false;
+let stateSavePaused = false;
+let pendingSeek = 0;
+let pendingResume = false;
+
+function readMusicState() {
+    try {
+        return JSON.parse(sessionStorage.getItem(MUSIC_STATE_KEY) || 'null');
+    } catch (error) {
+        return null;
+    }
+}
+
+function saveMusicState() {
+    if (!musicAudio || stateSavePaused) return;
+    try {
+        sessionStorage.setItem(MUSIC_STATE_KEY, JSON.stringify({
+            index: musicTrackIndex,
+            time: Number(musicAudio.currentTime) || 0,
+            playing: !musicAudio.paused,
+            updatedAt: Date.now()
+        }));
+    } catch (error) {
+        // 隐私模式下 sessionStorage 可能不可用，静默降级
+    }
+}
+
 const musicAudio = document.getElementById('music-audio');
 const musicCard = document.querySelector('.music-card');
 const musicPlayButton = document.getElementById('music-play');
@@ -754,6 +783,7 @@ function loadMusicTrack(index) {
     if (musicCurrentTime) musicCurrentTime.textContent = '0:00';
     if (musicDuration) musicDuration.textContent = '0:00';
     loadLyrics(track);
+    saveMusicState();
 }
 
 function updateMusicPlayState(isPlaying) {
@@ -818,7 +848,21 @@ function playMusicTrack(index) {
 }
 
 if (musicAudio) {
+    // 从独立播放页返回时，恢复同一首曲目、进度和播放状态
+    const savedState = readMusicState();
+    if (savedState && Number.isInteger(savedState.index) && savedState.index >= 0 && savedState.index < musicTracks.length) {
+        musicTrackIndex = savedState.index;
+        pendingSeek = Number(savedState.time) || 0;
+        pendingResume = Boolean(savedState.playing);
+        musicRestorePending = true;
+        stateSavePaused = true;
+    }
     loadMusicTrack(musicTrackIndex);
+    // 音频长时间无法加载时也要恢复保存，避免状态一直被冻结
+    window.setTimeout(function () {
+        musicRestorePending = false;
+        stateSavePaused = false;
+    }, 8000);
 
     musicPlayButton?.addEventListener('click', () => {
         if (musicAudio.paused) {
@@ -841,6 +885,18 @@ if (musicAudio) {
 
     musicAudio.addEventListener('loadedmetadata', () => {
         if (musicDuration) musicDuration.textContent = formatMusicTime(musicAudio.duration);
+        if (musicRestorePending) {
+            if (pendingSeek > 0) {
+                try {
+                    musicAudio.currentTime = Math.min(pendingSeek, musicAudio.duration || pendingSeek);
+                } catch (error) { /* 部分音频在元数据就绪前不可 seek */ }
+            }
+            musicRestorePending = false;
+            stateSavePaused = false;
+            if (pendingResume) {
+                musicAudio.play().then(() => updateMusicPlayState(true)).catch(() => updateMusicPlayState(false));
+            }
+        }
     });
 
     musicAudio.addEventListener('timeupdate', () => {
@@ -851,6 +907,7 @@ if (musicAudio) {
         }
         if (musicCurrentTime) musicCurrentTime.textContent = formatMusicTime(musicAudio.currentTime);
         syncLyrics(musicAudio.currentTime);
+        saveMusicState();
     });
 
     musicProgress?.addEventListener('input', () => {
@@ -861,8 +918,15 @@ if (musicAudio) {
     });
 
     musicAudio.addEventListener('ended', () => playMusicTrack(musicTrackIndex + 1));
-    musicAudio.addEventListener('pause', () => updateMusicPlayState(false));
-    musicAudio.addEventListener('play', () => updateMusicPlayState(true));
+    musicAudio.addEventListener('pause', () => {
+        updateMusicPlayState(false);
+        saveMusicState();
+    });
+    musicAudio.addEventListener('play', () => {
+        updateMusicPlayState(true);
+        saveMusicState();
+    });
+    window.addEventListener('pagehide', saveMusicState);
 }
 
 // --- 5. Footer Pixel Drift ---
