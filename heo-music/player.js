@@ -178,33 +178,6 @@
         saveSharedState(ap.list.index, ap.audio ? ap.audio.currentTime : 0, !ap.paused);
     });
 
-    // 自动加载 music-library/manifest.json：把用户放进 music-library 的曲目追加进歌单。
-    // 清单由 tools/build_music_manifest.py 扫描 audio/lyrics/covers 三个目录生成。
-    function loadLibraryManifest() {
-        fetch('music-library/manifest.json', { cache: 'no-cache' })
-            .then(function (res) { return res.ok ? res.json() : null; })
-            .then(function (data) {
-                if (!data || !Array.isArray(data.tracks) || data.tracks.length === 0) return;
-                var extra = data.tracks
-                    .filter(function (t) { return t && t.url; })
-                    .map(function (t) {
-                        return {
-                            name: t.name || '未命名曲目',
-                            artist: t.artist || '本地音乐',
-                            url: t.url,
-                            cover: t.cover || 'heo-music/img/icon.webp',
-                            lrc: t.lrc || ''
-                        };
-                    });
-                if (extra.length === 0) return;
-                try {
-                    ap.list.add(extra);
-                } catch (error) { /* APlayer 不支持 add 时静默忽略 */ }
-            })
-            .catch(function () { /* 清单缺失或读取失败时静默降级 */ });
-    }
-    loadLibraryManifest();
-
     // 点击歌词跳转到对应时间
     document.querySelector('.aplayer-lrc-contents')?.addEventListener('click', function (event) {
         var target = event.target;

@@ -28,11 +28,11 @@ __pycache__/
 *.tmp
 *.bak
 
-# 音乐素材库：音频与生成的歌词/封面/清单不入库，由 tools/ 脚本本地生成
-music-library/audio/*
-!music-library/audio/README.md
-music-library/lyrics/*
-!music-library/lyrics/README.md
-music-library/covers/*
-!music-library/covers/README.md
-music-library/manifest.json
+# 本地音乐：音频文件体积大，不入库；歌词与封面保留
+heo-music/music/*.mp3
+heo-music/music/*.flac
+heo-music/music/*.m4a
+heo-music/music/*.wav
+heo-music/music/*.ogg
+heo-music/music/*.aac
+heo-music/music/*.opus

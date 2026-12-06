@@ -1,6 +1,6 @@
 /*
  * 站点内置音乐播放器歌单
- * 与首页简易播放器使用同一份 17 首曲目，两个页面可接力播放。
+ * 与首页简易播放器使用同一份 21 首曲目，两个页面可接力播放。
  * 字段与 HeoMusic README 的 localMusic 保持一致：name / artist / url / cover / lrc
  * 新增曲目只需往数组里继续追加对象；本地文件请放在 heo-music/music 与 heo-music/img 下。
  */
@@ -124,5 +124,35 @@ var localMusic = [
         url: 'https://npm.elemecdn.com/anzhiyu-music@1.0.4/龙卷风/龙卷风.mp3',
         cover: 'https://y.qq.com/music/photo_new/T002R300x300M000000f01724fd7TH_1.jpg?max_age=2592000',
         lrc: 'https://npm.elemecdn.com/anzhiyu-music@1.0.4/龙卷风/龙卷风.lrc'
+    },
+
+    // —— 本地曲目：文件放在 heo-music/music/（音频与歌词），封面放在 heo-music/img/ ——
+    {
+        name: '心墙',
+        artist: '林俊杰',
+        url: 'heo-music/music/心墙 - 林俊杰.mp3',
+        cover: 'heo-music/img/心墙 - 林俊杰.jpg',
+        lrc: 'heo-music/music/心墙 - 林俊杰.lrc'
+    },
+    {
+        name: '清明雨上',
+        artist: '许嵩',
+        url: 'heo-music/music/清明雨上 - 许嵩.mp3',
+        cover: 'heo-music/img/清明雨上 - 许嵩.jpg',
+        lrc: 'heo-music/music/清明雨上 - 许嵩.lrc'
+    },
+    {
+        name: '红豆',
+        artist: '方大同',
+        url: 'heo-music/music/红豆-方大同.mp3',
+        cover: 'heo-music/img/红豆-方大同.jpg',
+        lrc: 'heo-music/music/红豆-方大同.lrc'
+    },
+    {
+        name: '青花',
+        artist: '周传雄',
+        url: 'heo-music/music/青花 - 周传雄.mp3',
+        cover: 'heo-music/img/青花 - 周传雄.jpg',
+        lrc: 'heo-music/music/青花 - 周传雄.lrc'
     }
 ];

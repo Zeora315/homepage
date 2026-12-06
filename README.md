@@ -43,8 +43,29 @@ http://localhost:7891/music.html
 ```
 
 音乐页已完全本地化：不使用云端部署、PHP 或 Meting API，播放器代码、样式和配置都在本站。
-`heo-music/config.js` 与首页播放器使用同一份 17 首曲目，两个页面通过 sessionStorage 接力播放进度。
-编辑 `localMusic` 数组即可替换曲目；如需本地音频，把文件放在站点内并在配置中写入对应路径即可。
+`heo-music/config.js` 与首页播放器使用同一份 21 首曲目，两个页面通过 sessionStorage 接力播放进度。
+
+### 添加歌曲
+
+歌单统一写在 `heo-music/config.js` 的 `localMusic` 数组里，字段与 HeoMusic README 一致：
+
+```js
+{
+    name: '心墙',                                  // 显示的曲名
+    artist: '林俊杰',                              // 显示的歌手
+    url: 'heo-music/music/心墙 - 林俊杰.mp3',       // 音频路径
+    cover: 'heo-music/img/心墙 - 林俊杰.jpg',       // 封面路径
+    lrc: 'heo-music/music/心墙 - 林俊杰.lrc'        // 歌词路径
+}
+```
+
+本地文件放哪：
+- 音频与歌词 → `heo-music/music/`
+- 专辑封面 → `heo-music/img/`
+
+> 首页播放器的歌单写在 `script.js` 的 `musicTracks` 数组里，
+> **两处顺序必须完全一致**，否则接力播放时曲目会错位。
+> 音频文件体积较大，已在 `.gitignore` 中排除；歌词与封面会入库。
 
 ## 自定义配置
 

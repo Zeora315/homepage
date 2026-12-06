@@ -698,6 +698,36 @@ const musicTracks = [
         "src": "https://npm.elemecdn.com/anzhiyu-music@1.0.4/龙卷风/龙卷风.mp3",
         "cover": "https://y.qq.com/music/photo_new/T002R300x300M000000f01724fd7TH_1.jpg?max_age=2592000",
         "lrc": "https://npm.elemecdn.com/anzhiyu-music@1.0.4/龙卷风/龙卷风.lrc"
+    },
+    // 本地曲目：与 heo-music/config.js 里的 localMusic 一一对应，顺序必须一致，
+    // 否则首页与音乐页接力播放时曲目会错位。文件放在 heo-music/music/ 与 heo-music/img/。
+    {
+        "title": "心墙",
+        "artist": "林俊杰",
+        "src": "heo-music/music/心墙 - 林俊杰.mp3",
+        "cover": "heo-music/img/心墙 - 林俊杰.jpg",
+        "lrc": "heo-music/music/心墙 - 林俊杰.lrc"
+    },
+    {
+        "title": "清明雨上",
+        "artist": "许嵩",
+        "src": "heo-music/music/清明雨上 - 许嵩.mp3",
+        "cover": "heo-music/img/清明雨上 - 许嵩.jpg",
+        "lrc": "heo-music/music/清明雨上 - 许嵩.lrc"
+    },
+    {
+        "title": "红豆",
+        "artist": "方大同",
+        "src": "heo-music/music/红豆-方大同.mp3",
+        "cover": "heo-music/img/红豆-方大同.jpg",
+        "lrc": "heo-music/music/红豆-方大同.lrc"
+    },
+    {
+        "title": "青花",
+        "artist": "周传雄",
+        "src": "heo-music/music/青花 - 周传雄.mp3",
+        "cover": "heo-music/img/青花 - 周传雄.jpg",
+        "lrc": "heo-music/music/青花 - 周传雄.lrc"
     }
 ];
 
@@ -928,32 +958,6 @@ if (musicAudio) {
     });
     window.addEventListener('pagehide', saveMusicState);
 }
-
-// 读取 music-library/manifest.json，把本地素材库的曲目追加到歌单末尾。
-// 与 heo-music/player.js 使用同一份清单，追加顺序也一致，
-// 因此首页与音乐页的曲目索引一一对应，联动播放不会错位。
-function loadMusicLibraryTracks() {
-    if (!window.fetch) return;
-    fetch('music-library/manifest.json', { cache: 'no-cache' })
-        .then(response => (response.ok ? response.json() : null))
-        .then(data => {
-            if (!data || !Array.isArray(data.tracks) || data.tracks.length === 0) return;
-            data.tracks.forEach(track => {
-                if (!track || !track.url) return;
-                const exists = musicTracks.some(item => item.src === track.url);
-                if (exists) return;
-                musicTracks.push({
-                    title: track.name || '未命名曲目',
-                    artist: track.artist || '本地音乐',
-                    src: track.url,
-                    cover: track.cover || 'heo-music/img/icon.webp',
-                    lrc: track.lrc || ''
-                });
-            });
-        })
-        .catch(() => { /* 清单缺失或读取失败时静默降级 */ });
-}
-loadMusicLibraryTracks();
 
 // --- 5. Footer Pixel Drift ---
 function initFooterPixelDrift() {
